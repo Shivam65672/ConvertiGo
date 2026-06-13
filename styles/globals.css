@@ -1,0 +1,522 @@
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-card: #1a1a1a;
+  --bg-input: #222222;
+  --border: #2a2a2a;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --purple-primary: #8b5cf6;
+  --purple-secondary: #7c3aed;
+  --purple-dark: #6d28d9;
+  --purple-light: #a78bfa;
+  --purple-glow: rgba(139, 92, 246, 0.2);
+  --success: #10b981;
+  --error: #ef4444;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated Background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, var(--purple-glow) 0%, transparent 100%);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Desktop friendly size - not too wide */
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, var(--purple-light) 0%, var(--purple-primary) 50%, var(--purple-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.app-header p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Tab Navigation Container - No visible scrollbar */
+.tab-navigation-wrapper {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.tab-navigation {
+  display: flex;
+  gap: 8px;
+  background: var(--bg-card);
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.tab-navigation::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  flex: 0 0 auto;
+  padding: 10px 20px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--purple-light);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--purple-primary), var(--purple-secondary));
+  color: white;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+/* Converter Card */
+.converter-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.converter-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--purple-primary);
+  text-align: center;
+}
+
+.converter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-input);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--purple-primary);
+  box-shadow: 0 0 0 3px var(--purple-glow);
+}
+
+.select-field {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-input);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.select-field:focus {
+  outline: none;
+  border-color: var(--purple-primary);
+}
+
+/* Unit Selection Row - Horizontal by default */
+.unit-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.swap-btn {
+  background: var(--bg-input);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  color: var(--purple-primary);
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.swap-btn:hover {
+  background: var(--purple-primary);
+  border-color: var(--purple-primary);
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Convert Button */
+.convert-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--purple-primary), var(--purple-secondary));
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+}
+
+.convert-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+}
+
+/* Result Display */
+.result-display {
+  margin-top: 20px;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(124, 58, 237, 0.05));
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid var(--purple-glow);
+}
+
+.result-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.result-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--purple-light);
+  word-break: break-all;
+}
+
+.result-unit {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+/* Currency Info */
+.currency-info {
+  margin-top: 12px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-secondary);
+}
+
+/* Quick Convert Grid */
+.quick-convert {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.quick-title {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.quick-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.quick-btn {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+}
+
+.quick-btn:hover {
+  background: var(--purple-primary);
+  border-color: var(--purple-primary);
+  color: white;
+}
+
+/* ============================================ */
+/* RESPONSIVE BREAKPOINTS */
+/* ============================================ */
+
+/* Large Desktop (above 1400px) - Keep it centered and contained */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 700px;
+  }
+}
+
+/* Desktop (992px to 1399px) */
+@media (min-width: 992px) and (max-width: 1399px) {
+  .container {
+    max-width: 650px;
+  }
+}
+
+/* Tablet (768px to 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .container {
+    max-width: 600px;
+    padding: 30px 20px;
+  }
+  
+  .app-header h1 {
+    font-size: 2.2rem;
+  }
+  
+  .converter-card {
+    padding: 28px;
+  }
+}
+
+/* Mobile Landscape (550px to 767px) */
+@media (min-width: 550px) and (max-width: 767px) {
+  .container {
+    max-width: 100%;
+    padding: 20px 15px;
+  }
+  
+  .app-header {
+    margin-bottom: 25px;
+  }
+  
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .tab-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+  
+  .converter-card {
+    padding: 24px;
+  }
+  
+  .result-value {
+    font-size: 1.6rem;
+  }
+}
+
+/* Mobile Portrait (below 550px) - Stack with vertical arrow */
+@media (max-width: 549px) {
+  .container {
+    padding: 15px;
+  }
+  
+  .app-header {
+    margin-bottom: 20px;
+  }
+  
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .app-header p {
+    font-size: 0.8rem;
+  }
+  
+  .tab-navigation {
+    gap: 6px;
+    padding: 6px;
+  }
+  
+  .tab-btn {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+  }
+  
+  .converter-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  
+  .converter-title {
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+  }
+  
+  .converter-form {
+    gap: 16px;
+  }
+  
+  .input-field,
+  .select-field {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+  
+  /* Stack vertically with arrow between From and To */
+  .unit-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  /* Each input group takes full width */
+  .unit-row .input-group {
+    width: 100%;
+  }
+  
+  /* Style the swap button to be centered between them with vertical arrow */
+  .swap-btn {
+    align-self: center;
+    width: 44px;
+    margin: 0;
+    transform: rotate(90deg);
+  }
+  
+  .convert-btn {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+  
+  .result-display {
+    padding: 14px;
+    margin-top: 16px;
+  }
+  
+  .result-value {
+    font-size: 1.3rem;
+  }
+  
+  .quick-convert {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+  
+  .quick-btn {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Very Small Devices (below 360px) */
+@media (max-width: 360px) {
+  .tab-btn {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+  }
+  
+  .converter-card {
+    padding: 16px;
+  }
+  
+  .result-value {
+    font-size: 1.1rem;
+  }
+  
+  .quick-btn {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+  
+  .swap-btn {
+    width: 40px;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.converter-card {
+  animation: fadeIn 0.4s ease;
+}
