@@ -44,13 +44,9 @@ ConvertiGo is a professional, feature-rich unit converter web application built 
 - **Smooth Animations** - Elegant transitions and hover effects
 - **Mobile Optimized** - Vertical layout with rotated swap button on small screens
 
-## 🚀 Installation
+## 🚀 Intern Details
 
-### Prerequisites
-- Node.js 18.17 or later
-- npm or yarn package manager
-
-### Step 1: Clone or create project
-```bash
-npx create-next-app@latest convertigo
-cd convertigo
+### Candidate Name: Shivam Mishra
+### Selected For: Software Development
+### Organization: Codtech IT Solutions Private Limited
+### Intern ID: CITS4141
